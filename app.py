@@ -5,7 +5,7 @@ from flask import Flask, render_template, Response, jsonify
 from flask_cors import CORS
 from database import get_collection
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 CORS(app)  # Enable CORS for all routes
 
 collection = get_collection("face_recognition_db", "faces")
