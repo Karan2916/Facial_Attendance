@@ -1,18 +1,14 @@
-import pymongo
 import face_recognition
 import cv2
 import numpy as np
 from flask import Flask, render_template, Response, jsonify
 from flask_cors import CORS
-import os
+from database import get_collection
 
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
 
-# MongoDB Connection
-client = pymongo.MongoClient("mongodb+srv://Karan_Balaji:2916@cluster0.3ep5q.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
-db = client["face_recognition_db"]
-collection = db["faces"]
+collection = get_collection("face_recognition_db", "faces")
 
 # Store face encodings and names for recognition
 known_face_encodings = []

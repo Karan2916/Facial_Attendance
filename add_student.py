@@ -1,20 +1,10 @@
-import pymongo
 import face_recognition
 from flask import Flask, request, jsonify
+from database import get_collection
 
 app = Flask(__name__)
 
-# MongoDB Connection
-try:
-    client = pymongo.MongoClient(
-        "mongodb+srv://Karan_Balaji:2916@cluster0.3ep5q.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
-    )
-    db = client["student_attendance"]
-    collection = db["students"]
-    print("Connected to MongoDB successfully!")
-except Exception as e:
-    print(f"Error connecting to MongoDB: {e}")
-    raise
+collection = get_collection("student_attendance", "students")
 
 @app.route('/add_student', methods=['POST'])
 def add_student():
