@@ -1,12 +1,9 @@
-import pymongo
 from flask import Flask, request, jsonify
+from database import get_collection
 
 app = Flask(__name__)
 
-# MongoDB Connection
-client = pymongo.MongoClient("mongodb+srv://Karan_Balaji:2916@cluster0.3ep5q.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
-db = client["student_attendance"]
-collection = db["students"]
+collection = get_collection("student_attendance", "students")
 
 @app.route('/check_attendance', methods=['POST'])
 def check_attendance():

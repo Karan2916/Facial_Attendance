@@ -13,7 +13,15 @@ A simple Python web-application for attendance management via facial recognition
 - **attendance_check.py** — Runs face detection to mark attendance.  
 - **retrieve_attendance.py** — For querying attendance history.  
 - **t3.py** — (Miscellaneous script — explain what this does).  
-- **templates/** — HTML files for the user interface.
+- **index.html** and **dashboard.html** — HTML pages in the repository root.
+
+## Configure MongoDB
+
+All MongoDB-backed scripts read the connection string from the
+`MONGODB_URI` environment variable. Set it in your shell or operating-system
+environment before starting an app. The application exits with a clear error
+if it is missing. Do not put database credentials in source files or commit
+them to the repository.
 
 ---
 
